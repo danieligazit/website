@@ -1037,8 +1037,11 @@ function renderWorks(filter = 'all') {
     if (isDesktopLayout && worksNav && worksDetailContent) {
         renderWorksNav(years, worksByYear);
         
-        // Get first work by visual order (first year descending, first work in that year)
+        // The work to open with: a featured one if the filter shows it, otherwise the
+        // first by visual order (first year descending, first work in that year)
         const getFirstVisualWork = () => {
+            const featured = filteredWorks.find(w => w.featured);
+            if (featured) return featured;
             if (years.length > 0 && worksByYear[years[0]].length > 0) {
                 return worksByYear[years[0]][0];
             }

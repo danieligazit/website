@@ -216,6 +216,7 @@ export const worksData = [
             '/proximare.jpg'
         ],
         coverArt: '/proximare.jpg',
+        featured: true, // opens first on the works page
         expandedByDefault: false
     },
     {
